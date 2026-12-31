@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year, Jelou! 🎆✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold-100: #fff8db;
+            --gold-300: #ffe285;
+            --gold-500: #e5b84b;
+            --gold-700: #9f711c;
+            --gold-gradient: linear-gradient(135deg, #fff8db 0%, #f5cb5c 42%, #c99228 85%, #fff2c2 100%);
+            --rose-glow: #ff4d88;
+            --rose-light: #ff99ba;
+            --bg-deep: #040610;
+            --card-surface: rgba(12, 16, 36, 0.80);
+            --card-border: rgba(245, 203, 92, 0.34);
+            --text-main: #f9f6ee;
+            --text-soft: #d5d9e8;
+            --text-muted: #98a2bd;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            background-image:
+                radial-gradient(ellipse at 18% 5%, rgba(245, 203, 92, 0.16) 0%, transparent 48%),
+                radial-gradient(ellipse at 85% 18%, rgba(255, 77, 136, 0.16) 0%, transparent 46%),
+                radial-gradient(ellipse at 50% 95%, rgba(114, 90, 210, 0.18) 0%, transparent 55%),
+                linear-gradient(180deg, #06091a 0%, #03040b 100%);
+            color: var(--text-main);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 58px 18px 48px;
+            overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
+            cursor: crosshair;
+        }
+
+        /* Subtle Stardust Grid Overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 248, 219, 0.08) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+            mask-image: radial-gradient(circle at 50% 50%, black 35%, transparent 92%);
+        }
+
+        /* Fullscreen Canvas for Stars, Shooting Stars, Embers & Fireworks */
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        /* Floating Soft Bokeh Orbs */
+        .bokeh-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .bokeh {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(55px);
+            opacity: 0.24;
+            animation: drift 18s ease-in-out infinite alternate;
+        }
+
+        .b1 { width: 320px; height: 320px; background: #e5b84b; top: -80px; left: -80px; animation-duration: 20s; }
+        .b2 { width: 280px; height: 280px; background: #ff4d88; bottom: -60px; right: -60px; animation-duration: 24s; }
+        .b3 { width: 210px; height: 210px; background: #7f5af0; top: 42%; left: 68%; animation-duration: 17s; opacity: 0.16; }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, -30px) scale(1.14); }
+        }
+
+        /* Delicate Top Fairy Light Garland */
+        .fairy-lights {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 64px;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            pointer-events: none;
+            z-index: 3;
+            padding: 0 3%;
+        }
+
+        .fairy-lights::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -5%;
+            width: 110%;
+            height: 22px;
+            border-bottom: 1px solid rgba(245, 203, 92, 0.28);
+            border-radius: 50%;
+        }
+
+        .bulb {
+            width: 7px;
+            height: 7px;
+            margin-top: 18px;
+            border-radius: 50%;
+            background: var(--gold-100);
+            box-shadow: 0 0 10px 2px rgba(245, 203, 92, 0.78), 0 0 24px 5px rgba(245, 203, 92, 0.32);
+            animation: twinkle 3s ease-in-out infinite alternate;
+        }
+
+        .bulb:nth-child(2n) {
+            background: #ffd1e0;
+            box-shadow: 0 0 10px 2px rgba(255, 77, 136, 0.7), 0 0 22px 4px rgba(255, 77, 136, 0.28);
+            animation-delay: 0.7s;
+            margin-top: 21px;
+        }
+
+        .bulb:nth-child(3n) {
+            animation-delay: 1.5s;
+            margin-top: 16px;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.32; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.22); }
+        }
+
+        /* Subtle Top Countdown Pill */
+        .countdown-bar {
+            position: relative;
+            z-index: 10;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 18px;
+            margin-bottom: 14px;
+            border-radius: 999px;
+            background: rgba(12, 16, 36, 0.65);
+            border: 1px solid rgba(245, 203, 92, 0.28);
+            backdrop-filter: blur(12px);
+            font-size: 0.72rem;
+            letter-spacing: 1.5px;
+            color: var(--gold-300);
+            text-transform: uppercase;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            cursor: default;
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--rose-glow);
+            box-shadow: 0 0 10px var(--rose-glow);
+            animation: pulseDot 1.4s ease-in-out infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.8); }
+        }
+
+        /* Screen Pop on Finale Reveal */
+        .shake {
+            animation: gentlePop 0.55s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes gentlePop {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            20% { transform: translate3d(-3px, 1px, 0); }
+            40% { transform: translate3d(3px, -2px, 0); }
+            60% { transform: translate3d(-2px, 1px, 0); }
+            80% { transform: translate3d(2px, -1px, 0); }
+        }
+
+        /* Main Stage Container */
+        .stage-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 550px;
+            perspective: 1400px;
+            cursor: default;
+        }
+
+        /* Luxury Keepsake Glassmorphic Card */
+        .festive-card {
+            position: relative;
+            background: var(--card-surface);
+            border: 1px solid var(--card-border);
+            border-radius: 32px;
+            padding: 50px 38px 40px;
+            text-align: center;
+            backdrop-filter: blur(26px);
+            -webkit-backdrop-filter: blur(26px);
+            box-shadow:
+                0 38px 95px rgba(0, 0, 0, 0.78),
+                0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+                0 1px 0 0 rgba(255, 248, 219, 0.28) inset,
+                0 0 65px rgba(229, 184, 75, 0.14);
+            overflow: hidden;
+        }
+
+        /* Inner Fine Gold Border */
+        .festive-card::after {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 1px solid rgba(245, 203, 92, 0.16);
+            border-radius: 23px;
+            pointer-events: none;
+        }
+
+        /* Subtle Top Gold Shimmer Strip */
+        .card-glow-edge {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold-300), var(--rose-glow), var(--gold-100), transparent);
+            background-size: 220% 100%;
+            animation: shimmerLine 4.8s linear infinite;
+        }
+
+        @keyframes shimmerLine {
+            0% { background-position: 220% 0; }
+            100% { background-position: -220% 0; }
+        }
+
+        /* Ornate SVG Corner Filigrees */
+        .filigree {
+            position: absolute;
+            width: 34px;
+            height: 34px;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.78;
+        }
+        .filigree-tl { top: 18px; left: 18px; }
+        .filigree-tr { top: 18px; right: 18px; transform: scaleX(-1); }
+        .filigree-bl { bottom: 18px; left: 18px; transform: scaleY(-1); }
+        .filigree-br { bottom: 18px; right: 18px; transform: scale(-1, -1); }
+
+        /* Badge */
+        .ny-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: var(--gold-300);
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            background: rgba(245, 203, 92, 0.09);
+            border: 1px solid rgba(245, 203, 92, 0.34);
+            padding: 7px 18px;
+            border-radius: 999px;
+            margin-bottom: 24px;
+            backdrop-filter: blur(8px);
+        }
+
+        /* Heart Locket Centerpiece */
+        .heart-locket {
+            position: relative;
+            width: 222px;
+            height: 210px;
+            margin: 0 auto 26px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .heart-locket:hover {
+            transform: scale(1.04);
+        }
+
+        .locket-ring-spin {
+            position: absolute;
+            width: 226px;
+            height: 226px;
+            border-radius: 50%;
+            border: 1px dashed rgba(245, 203, 92, 0.28);
+            animation: slowSpin 26s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .locket-halo {
+            position: absolute;
+            width: 214px;
+            height: 214px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 77, 136, 0.24) 0%, rgba(245, 203, 92, 0.12) 48%, transparent 74%);
+            animation: haloPulse 3.5s ease-in-out infinite alternate;
+            z-index: 0;
+        }
+
+        @keyframes haloPulse {
+            0% { transform: scale(0.92); opacity: 0.6; }
+            100% { transform: scale(1.09); opacity: 1; }
+        }
+
+        .heart-gold-rim {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 14px 28px rgba(255, 77, 136, 0.42)) drop-shadow(0 0 14px rgba(245, 203, 92, 0.35));
+            animation: heartBeat 2.2s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .heart-photo-frame {
+            position: relative;
+            width: 180px;
+            height: 172px;
+            clip-path: url(#heart-clip);
+            overflow: hidden;
+            z-index: 2;
+            background: #141830;
+        }
+
+        .heart-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .heart-locket:hover .heart-photo-frame img {
+            transform: scale(1.07);
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.036); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.024); }
+            70% { transform: scale(1); }
+        }
+
+        /* Floating Micro Sparkles around Locket */
+        .locket-spark {
+            position: absolute;
+            color: var(--gold-300);
+            font-size: 0.9rem;
+            animation: sparkFloat 2.8s ease-in-out infinite alternate;
+            pointer-events: none;
+            z-index: 3;
+        }
+        .sp1 { top: 8px; left: 16px; animation-delay: 0s; }
+        .sp2 { top: 18px; right: 12px; animation-delay: 0.9s; font-size: 0.75rem; color: var(--rose-light); }
+        .sp3 { bottom: 18px; left: 20px; animation-delay: 1.4s; font-size: 0.75rem; }
+        .sp4 { bottom: 26px; right: 18px; animation-delay: 0.4s; color: var(--gold-100); }
+
+        @keyframes sparkFloat {
+            0% { transform: translateY(0) scale(0.8); opacity: 0.45; }
+            100% { transform: translateY(-6px) scale(1.2); opacity: 1; }
+        }
+
+        /* Typography with Tasteful Cursive Accents */
+        .grand-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.6rem;
+            font-weight: 400;
+            background: var(--gold-gradient);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            line-height: 1.15;
+            margin-bottom: 6px;
+            animation: goldShine 6s linear infinite;
+            filter: drop-shadow(0 4px 16px rgba(229, 184, 75, 0.28));
+            padding: 0 6px;
+        }
+
+        @keyframes goldShine {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .grand-subtitle {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            letter-spacing: 4.5px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 0 auto 22px;
+            width: 68%;
+            opacity: 0.78;
+        }
+
+        .ornament-divider::before,
+        .ornament-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-500), transparent);
+        }
+
+        .ornament-divider span {
+            color: var(--gold-300);
+            font-size: 0.85rem;
+        }
+
+        .desc-text {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.04rem;
+            color: var(--text-soft);
+            line-height: 1.78;
+            font-weight: 500;
+            margin-bottom: 34px;
+            padding: 0 8px;
+        }
+
+        /* Elegant Wax-Seal Crest */
+        .wax-seal {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ff7ea6 0%, #c8285c 70%, #86143a 100%);
+            border: 1.5px solid rgba(255, 226, 133, 0.75);
+            box-shadow: 0 6px 18px rgba(200, 40, 92, 0.45), inset 0 0 8px rgba(255, 248, 219, 0.35);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--gold-100);
+            letter-spacing: 0.5px;
+        }
+
+        /* Primary Gold Button */
+        .btn-pro {
+            position: relative;
+            background: var(--gold-gradient);
+            background-size: 160% auto;
+            color: #090c1a;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.94rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            padding: 15px 38px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            box-shadow:
+                0 12px 30px rgba(229, 184, 75, 0.36),
+                0 0 0 1px rgba(255, 255, 255, 0.45) inset;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+            overflow: hidden;
+        }
+
+        .btn-pro::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.65), transparent);
+            transition: left 0.65s ease;
+        }
+
+        .btn-pro:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow:
+                0 16px 38px rgba(229, 184, 75, 0.52),
+                0 0 24px rgba(255, 226, 133, 0.35);
+        }
+
+        .btn-pro:hover::before {
+            left: 145%;
+        }
+
+        .btn-pro:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .btn-ghost {
+            background: rgba(245, 203, 92, 0.05);
+            color: var(--gold-300);
+            border: 1px solid rgba(245, 203, 92, 0.34);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(245, 203, 92, 0.14);
+            border-color: rgba(245, 203, 92, 0.68);
+        }
+
+        /* Stage Transitions */
+        .stage {
+            display: none;
+            opacity: 0;
+            transform: translateY(22px) scale(0.98);
+        }
+
+        .stage.active {
+            display: block;
+            animation: cardReveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes cardReveal {
+            0% { opacity: 0; transform: translateY(22px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Staggered Paragraph Fade */
+        .stage.active .fade-item {
+            opacity: 0;
+            transform: translateY(10px);
+            animation: itemFadeUp 0.65s ease forwards;
+        }
+        .stage.active .fade-item:nth-child(1) { animation-delay: 0.12s; }
+        .stage.active .fade-item:nth-child(2) { animation-delay: 0.26s; }
+        .stage.active .fade-item:nth-child(3) { animation-delay: 0.40s; }
+        .stage.active .fade-item:nth-child(4) { animation-delay: 0.54s; }
+        .stage.active .fade-item:nth-child(5) { animation-delay: 0.68s; }
+        .stage.active .fade-item:nth-child(6) { animation-delay: 0.82s; }
+
+        @keyframes itemFadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header Bar Inside Letter */
+        .card-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 248, 219, 0.12);
+            padding-bottom: 16px;
+            margin-bottom: 26px;
+        }
+
+        .part-label {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* Letter Body */
+        .letter-content {
+            text-align: left;
+            line-height: 1.88;
+            font-size: 1rem;
+            color: var(--text-soft);
+            font-weight: 300;
+            padding: 0 4px;
+        }
+
+        .letter-salutation {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: var(--gold-300);
+            margin-bottom: 18px;
+            line-height: 1.2;
+        }
+
+        .letter-p {
+            margin-bottom: 18px;
+        }
+
+        .card-action-row {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 248, 219, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Stage 3 Finale */
+        .celebrate-heading {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.1rem;
+            font-weight: 400;
+            background: linear-gradient(135deg, #fff8db 0%, #f5cb5c 45%, #ff85ad 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 18px;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+            filter: drop-shadow(0 0 18px rgba(245, 203, 92, 0.28));
+            padding: 0 6px;
+        }
+
+        .heart-callout {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.26rem;
+            font-weight: 600;
+            font-style: italic;
+            color: var(--gold-100);
+            text-align: center;
+            margin: 26px 0;
+            padding: 18px 20px;
+            background: linear-gradient(135deg, rgba(255, 77, 136, 0.12), rgba(245, 203, 92, 0.08));
+            border-top: 1px solid rgba(245, 203, 92, 0.34);
+            border-bottom: 1px solid rgba(245, 203, 92, 0.34);
+            border-radius: 14px;
+            line-height: 1.55;
+            box-shadow: inset 0 0 24px rgba(255, 77, 136, 0.06);
+        }
+
+        .signature-block {
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 248, 219, 0.12);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .signature-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.1rem;
+            font-weight: 400;
+            color: var(--gold-300);
+            line-height: 1.1;
+        }
+
+        .finale-footer {
+            margin-top: 26px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .party-emojis {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 1.32rem;
+            opacity: 0.92;
+        }
+
+        /* Progress Step Dots */
+        .step-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(255, 248, 219, 0.2);
+            transition: all 0.35s ease;
+        }
+
+        .dot.active {
+            width: 24px;
+            border-radius: 999px;
+            background: var(--gold-300);
+            box-shadow: 0 0 12px rgba(245, 203, 92, 0.65);
+        }
+
+        .tap-hint {
+            margin-top: 10px;
+            font-size: 0.68rem;
+            letter-spacing: 1.4px;
+            color: rgba(152, 162, 189, 0.65);
+            text-transform: uppercase;
+            position: relative;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .svg-defs {
+            position: absolute;
+            width: 0;
+            height: 0;
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 54px 14px 40px; }
+            .festive-card { padding: 42px 24px 34px; border-radius: 26px; }
+            .grand-title { font-size: 2.9rem; }
+            .celebrate-heading { font-size: 2.5rem; }
+            .letter-salutation { font-size: 2.15rem; }
+            .signature-name { font-size: 1.85rem; }
+            .heart-locket { width: 192px; height: 182px; }
+            .locket-ring-spin { width: 198px; height: 198px; }
+            .heart-photo-frame { width: 154px; height: 148px; }
+            .letter-content { font-size: 0.95rem; }
+            .finale-footer { justify-content: center; }
+        }
+    </style>
+</head>
+<body id="mainBody">
+
+    <svg class="svg-defs">
+        <defs>
+            <clipPath id="heart-clip" clipPathUnits="objectBoundingBox">
+                <path d="M0.5,0.21 C0.45,0.05,0.25,-0.05,0.08,0.06 C-0.08,0.22,-0.01,0.52,0.25,0.76 C0.36,0.86,0.47,0.96,0.5,1 C0.53,0.96,0.64,0.86,0.75,0.76 C1.01,0.52,1.08,0.22,0.92,0.06 C0.75,-0.05,0.55,0.05,0.5,0.21 Z"/>
+            </clipPath>
+            <g id="filigree-corner">
+                <path d="M2 32 L2 8 Q2 2 8 2 L32 2" fill="none" stroke="#e5b84b" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M7 22 L7 11 Q7 7 11 7 L22 7" fill="none" stroke="#ffe285" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+                <circle cx="2" cy="2" r="2" fill="#fff8db"/>
+            </g>
+        </defs>
+    </svg>
+
+    <!-- Soft Bokeh Atmosphere -->
+    <div class="bokeh-layer">
+        <div class="bokeh b1"></div>
+        <div class="bokeh b2"></div>
+        <div class="bokeh b3"></div>
+    </div>
+
+    <!-- Delicate Fairy Lights -->
+    <div class="fairy-lights">
+        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+        <div class="bulb"></div><div class="bulb"></div>
+    </div>
+
+    <!-- Fullscreen Fireworks, Stars & Shooting Stars -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- Live Countdown Pill -->
+    <div class="countdown-bar" id="countdownBar">
+        <span class="live-dot"></span>
+        <span id="countdownText">Counting down to 2027...</span>
+    </div>
+
+    <div class="stage-container">
+
+        <!-- STAGE 1 -->
+        <div class="festive-card stage active" id="stage1">
+            <div class="card-glow-edge"></div>
+            <svg class="filigree filigree-tl" viewBox="0 0 34 34"><use href="#filigree-corner"/></svg>
+            <svg class="filigree filigree-tr" viewBox="0 0 34 34"><use href="#filigree-corner"/></svg>
+            <svg class="filigree filigree-bl" viewBox="0 0 34 34"><use href="#filigree-corner"/></svg>
+            <svg class="filigree filigree-br" viewBox="0 0 34 34"><use href="#filigree-corner"/></svg>
+
+            <div class="ny-badge">✦ December 31 • New Year's Eve ✦</div>
+
+            <div class="heart-locket">
+                <div class="locket-ring-spin"></div>
+                <div class="locket-halo"></div>
+                <span class="locket-spark sp1">✦</span>
+                <span class="locket-spark sp2">✦</span>
+                <span class="locket-spark sp3">✦</span>
+                <span class="locket-spark sp4">✧</span>
+                <svg class="heart-gold-rim" viewBox="0 0 100 100">
+                    <defs>
+                        <linearGradient id="goldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#fff8db"/>
+                            <stop offset="50%" stop-color="#e5b84b"/>
+                            <stop offset="100%" stop-color="#ff6b9d"/>
+                        </linearGradient>
+                    </defs>
+                    <path fill="none" stroke="url(#goldStroke)" stroke-width="2.6" d="M50,21 C45,5 25,-5 8,6 C-8,22 -1,52 25,76 C36,86 47,96 50,100 C53,96 64,86 75,76 C101,52 108,22 92,6 C75,-5 55,5 50,21 Z"/>
+                </svg>
+                <div class="heart-photo-frame">
+                    <img src="cute.jpg" onerror="this.src='https://picsum.photos/400/400'" alt="Us">
+                </div>
+            </div>
+
+            <h1 class="grand-title">For Jelou ❤️</h1>
+            <div class="grand-subtitle">NEW YEAR'S EVE 2027</div>
+
+            <div class="ornament-divider"><span>✦</span></div>
+
+            <p class="desc-text">
+                Ending the year on a good note, thank you for being part of mine.
+            </p>
+
+            <button class="btn-pro" onclick="goToStage(2)">
+                <span>✨ Open Message ✨</span>
+            </button>
+        </div>
+
+        <!-- STAGE 2 -->
+        <div class="festive-card stage" id="stage2">
+            <div class="card-glow-edge"></div>
+            <svg class="filigree filigree-tl" viewBox="0 0 34 34"><use href="#filigree-corner"/></svg>
+            <svg class="filigree filigree-tr" viewBox="0 0 34 34"><use href="#filigree-corner"/></svg>
+            <svg class="filigree filigree-bl" viewBox="0 0 34 34"><use href="#filigree-corner"/></svg>
+            <svg class="filigree filigree-br" viewBox="0 0 34 34"><use href="#filigree-corner"/></svg>
+
+            <div class="card-header-bar">
+                <span class="ny-badge" style="margin-bottom: 0;">NYE Letter</span>
+                <span class="part-label">Part 1 of 2</span>
+            </div>
+
+            <div class="letter-content">
+                <div class="letter-salutation fade-item">Hi Jelou, ✨</div>
+                <p class="letter-p fade-item">Before the year ends, I just wanted to be honest about how much you quietly changed things for the better in my 2026.</p>
+                <p class="letter-p fade-item">You probably don't realize it, pero ang laking bagay ng bawat ngiti, kwento, at oras na binibigay mo sa akin.</p>
+                <p class="letter-p fade-item">Thank you for letting me get to know you at your own pace.</p>
+            </div>
+
+            <div class="card-action-row">
+                <button class="btn-ghost" onclick="goToStage(1)">← Back</button>
+                <button class="btn-pro" onclick="triggerPasabog()">
+                    <span>Keep reading ➔</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- STAGE 3 -->
+        <div class="festive-card stage" id="stage3">
+            <div class="card-glow-edge"></div>
+            <svg class="filigree filigree-tl" viewBox="0 0 34 34"><use href="#filigree-corner"/></svg>
+            <svg class="filigree filigree-tr" viewBox="0 0 34 34"><use href="#filigree-corner"/></svg>
+            <svg class="filigree filigree-bl" viewBox="0 0 34 34"><use href="#filigree-corner"/></svg>
+            <svg class="filigree filigree-br" viewBox="0 0 34 34"><use href="#filigree-corner"/></svg>
+
+            <div class="card-header-bar">
+                <span class="ny-badge" style="margin-bottom: 0; border-color: rgba(255, 77, 136, 0.45); color: #ff85ad; background: rgba(255, 77, 136, 0.08);">Welcome 2027</span>
+                <div class="wax-seal">2027</div>
+            </div>
+
+            <h2 class="celebrate-heading fade-item">Happy New Year, Jelou! </h2>
+
+            <div class="letter-content">
+                <p class="letter-p fade-item">I miss you more than I probably show, especially on days when our conversations get cut short or busy tayo pareho.</p>
+                <p class="letter-p fade-item">I know I'm still courting you and I respect your boundaries completely.</p>
+                <p class="letter-p fade-item">With zero pressure, I just want you to start 2027 knowing that I love you.</p>
+                <p class="letter-p fade-item">I'm willing to wait, stay consistent, and let my actions speak for how much you mean to me.</p>
+
+                <div class="heart-callout fade-item">My days are genuinely cozier just knowing you’re there. ✨❤️</div>
+
+                <div class="signature-block fade-item">
+                    <span class="signature-name">With care, Your Cy</span>
+                    <span style="font-size: 1.35rem;">🥂✨</span>
+                </div>
+            </div>
+
+            <div class="finale-footer">
+                <div class="party-emojis">
+                    <span>🎇</span><span>🎈</span><span>🍾</span><span>🎉</span><span>🎆</span>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button class="btn-ghost" onclick="goToStage(2)">← Part 1</button>
+                    <button class="btn-ghost" onclick="launchShow()">Replay Fireworks ✨</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Step Indicator -->
+    <div class="step-dots">
+        <div class="dot active" id="dot1"></div>
+        <div class="dot" id="dot2"></div>
+        <div class="dot" id="dot3"></div>
+    </div>
+
+    <div class="tap-hint">Tap anywhere for fireworks ✨</div>
+
+    <script>
+        /* Live Countdown to 2027 */
+        function updateCountdown() {
+            const target = new Date("January 1, 2027 00:00:00").getTime();
+            const now = new Date().getTime();
+            const diff = target - now;
+            const el = document.getElementById("countdownText");
+
+            if (diff <= 0) {
+                el.textContent = "Happy New Year 2027! 🥂✨";
+                return;
+            }
+            const h = Math.floor(diff / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+            el.textContent = `${String(h).padStart(2, '0')}h : ${String(m).padStart(2, '0')}m : ${String(s).padStart(2, '0')}s until 2027`;
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        /* Canvas: Starfield, Shooting Stars, Floating Embers & Fireworks */
+        const canvas = document.getElementById("fireworksCanvas");
+        const ctx = canvas.getContext("2d");
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resize);
+        resize();
+
+        const stars = Array.from({ length: 75 }, () => ({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            r: Math.random() * 1.4 + 0.3,
+            alpha: Math.random(),
+            speed: Math.random() * 0.012 + 0.004
+        }));
+
+        const embers = Array.from({ length: 22 }, () => ({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            r: Math.random() * 1.8 + 0.8,
+            vy: Math.random() * 0.38 + 0.16,
+            vx: (Math.random() - 0.5) * 0.25,
+            alpha: Math.random() * 0.45 + 0.15
+        }));
+
+        const shootingStars = [];
+        function spawnShootingStar() {
+            if (Math.random() < 0.006 && shootingStars.length < 2) {
+                shootingStars.push({
+                    x: Math.random() * window.innerWidth * 0.7,
+                    y: Math.random() * window.innerHeight * 0.3,
+                    len: Math.random() * 80 + 50,
+                    vx: Math.random() * 8 + 7,
+                    vy: Math.random() * 4 + 3,
+                    alpha: 1
+                });
+            }
+        }
+
+        const particles = [];
+        let showInterval = null;
+
+        class Particle {
+            constructor(x, y, color, isBig = false) {
+                this.x = x;
+                this.y = y;
+                this.prevX = x;
+                this.prevY = y;
+                this.color = color;
+                this.radius = isBig ? Math.random() * 2.9 + 1.6 : Math.random() * 1.9 + 0.8;
+                this.angle = Math.random() * Math.PI * 2;
+                this.speed = Math.random() * (isBig ? 8.8 : 4.4) + (isBig ? 3.2 : 1.2);
+                this.vx = Math.cos(this.angle) * this.speed;
+                this.vy = Math.sin(this.angle) * this.speed;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.011 + 0.008;
+                this.gravity = isBig ? 0.06 : 0.032;
+                this.friction = 0.97;
+            }
+            update() {
+                this.prevX = this.x;
+                this.prevY = this.y;
+                this.vx *= this.friction;
+                this.vy *= this.friction;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(this.alpha, 0);
+                ctx.strokeStyle = this.color;
+                ctx.lineWidth = this.radius * 0.9;
+                ctx.lineCap = "round";
+                ctx.beginPath();
+                ctx.moveTo(this.prevX, this.prevY);
+                ctx.lineTo(this.x, this.y);
+                ctx.stroke();
+
+                ctx.fillStyle = "#ffffff";
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius * 0.55, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function createExplosion(x, y, count = 65, big = false) {
+            const palettes = [
+                ['#fff8db', '#f5cb5c', '#e5b84b', '#ffffff'],
+                ['#ff85ad', '#ff4d88', '#fff8db', '#f5cb5c'],
+                ['#ffd1e0', '#f5cb5c', '#b892ff', '#ffffff']
+            ];
+            const colors = palettes[Math.floor(Math.random() * palettes.length)];
+            for (let i = 0; i < count; i++) {
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                particles.push(new Particle(x, y, color, big));
+            }
+        }
+
+        /* Tap anywhere on the background to launch fireworks */
+        document.body.addEventListener("click", (e) => {
+            if (e.target.closest("button") || e.target.closest(".festive-card")) return;
+            createExplosion(e.clientX, e.clientY, 58, true);
+        });
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Twinkling Stars
+            for (const s of stars) {
+                s.alpha += s.speed;
+                const opacity = (Math.sin(s.alpha) + 1) * 0.35 + 0.1;
+                ctx.fillStyle = `rgba(255, 248, 219, ${opacity})`;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Rising Golden Embers
+            for (const e of embers) {
+                e.y -= e.vy;
+                e.x += e.vx;
+                if (e.y < -10) {
+                    e.y = canvas.height + 10;
+                    e.x = Math.random() * canvas.width;
+                }
+                ctx.fillStyle = `rgba(245, 203, 92, ${e.alpha})`;
+                ctx.beginPath();
+                ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Shooting Stars
+            spawnShootingStar();
+            for (let i = shootingStars.length - 1; i >= 0; i--) {
+                const st = shootingStars[i];
+                st.x += st.vx;
+                st.y += st.vy;
+                st.alpha -= 0.018;
+                if (st.alpha <= 0) {
+                    shootingStars.splice(i, 1);
+                    continue;
+                }
+                const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.len, st.y - st.len * 0.45);
+                grad.addColorStop(0, `rgba(255, 248, 219, ${st.alpha})`);
+                grad.addColorStop(1, "rgba(255, 248, 219, 0)");
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 1.6;
+                ctx.beginPath();
+                ctx.moveTo(st.x, st.y);
+                ctx.lineTo(st.x - st.len, st.y - st.len * 0.45);
+                ctx.stroke();
+            }
+
+            // Fireworks
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.update();
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                } else {
+                    p.draw();
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        function updateDots(stageNum) {
+            for (let i = 1; i <= 3; i++) {
+                document.getElementById('dot' + i).classList.toggle('active', i === stageNum);
+            }
+        }
+
+        function goToStage(num) {
+            for (let i = 1; i <= 3; i++) {
+                document.getElementById('stage' + i).classList.remove('active');
+            }
+            document.getElementById('stage' + num).classList.add('active');
+            updateDots(num);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            createExplosion(window.innerWidth / 2, window.innerHeight / 2.2, 46, false);
+        }
+
+        function launchShow() {
+            const cx = window.innerWidth / 2;
+            const cy = window.innerHeight / 2;
+            createExplosion(cx, cy - 130, 100, true);
+            setTimeout(() => createExplosion(cx - 145, cy - 190, 58, true), 180);
+            setTimeout(() => createExplosion(cx + 145, cy - 190, 58, true), 340);
+            setTimeout(() => createExplosion(cx, cy - 240, 80, true), 520);
+        }
+
+        function triggerPasabog() {
+            goToStage(3);
+
+            const body = document.getElementById('mainBody');
+            body.classList.add('shake');
+            setTimeout(() => body.classList.remove('shake'), 550);
+
+            launchShow();
+
+            if (showInterval) clearInterval(showInterval);
+            showInterval = setInterval(() => {
+                const x = Math.random() * window.innerWidth * 0.8 + window.innerWidth * 0.1;
+                const y = Math.random() * (window.innerHeight * 0.55) + 60;
+                createExplosion(x, y, Math.random() > 0.5 ? 54 : 36, Math.random() > 0.45);
+            }, 1300);
+        }
+    </script>
+</body>
+</html>
